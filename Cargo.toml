@@ -6,15 +6,17 @@ edition = "2024"
 [dependencies]
 anyhow = "1"
 axum = "0.8"
+base64 = "0.22"
 dotenvy = "0.15"
-grow-grafana-loki = { version = "0.2", default-features = false }
-hostname = "0.4"
 rand = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sqlx = { version = "0.9", default-features = false, features = ["macros", "migrate", "runtime-tokio", "sqlite", "sqlx-toml"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
-tokio-stream = { version = "0.1", features = ["time"] }
+tracing = "0.1"
+tracing-loki = { version = "0.2", default-features = false, features = ["compat-0-2-1", "rustls"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v7"] }
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

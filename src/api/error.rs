@@ -14,7 +14,6 @@ impl From<sqlx::Error> for ApiError {
 
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
-        eprintln!("{}", self.0);
         let mut response = text(StatusCode::INTERNAL_SERVER_ERROR, "Internal Server Error");
         response.extensions_mut().insert(self);
         response

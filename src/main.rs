@@ -2,19 +2,35 @@ mod api;
 mod app;
 mod db;
 mod import;
-mod request_log;
+mod logging;
 mod stores;
 
-use std::sync::Arc;
+use std::process::ExitCode;
 
 use anyhow::{Context, Result, bail};
 use axum::middleware;
 use tokio::net::TcpListener;
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() -> Result<ExitCode> {
     dotenvy::dotenv().ok();
+    let loki = logging::init()?;
 
+    let exit_code = match run().await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            tracing::error!(error = format!("{error:#}"), "Application failed");
+            ExitCode::FAILURE
+        }
+    };
+
+    if let Some(loki) = loki {
+        loki.shutdown().await;
+    }
+    Ok(exit_code)
+}
+
+async fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [] => serve().await,
@@ -31,14 +47,11 @@ async fn main() -> Result<()> {
 
 async fn serve() -> Result<()> {
     let pool = db::open().await?;
-    let (logger, log_worker) = request_log::Logger::new()?;
     let listener = TcpListener::bind("0.0.0.0:3000").await?;
-    println!("Server is running on http://localhost:3000");
+    tracing::info!("Server is running on http://localhost:3000");
 
-    let app = api::router(app::AppState::new(pool.clone())).layer(middleware::from_fn_with_state(
-        Arc::new(logger),
-        api::log_request,
-    ));
+    let app =
+        api::router(app::AppState::new(pool.clone())).layer(middleware::from_fn(api::log_request));
     let server = async {
         axum::serve(listener, app)
             .with_graceful_shutdown(shutdown_signal())
@@ -50,12 +63,7 @@ async fn serve() -> Result<()> {
             .await
             .context("Puzzle import failed")
     };
-    let result = tokio::try_join!(server, import);
-
-    if let Some(worker) = log_worker {
-        worker.await.context("Loki log worker failed")?;
-    }
-    result?;
+    tokio::try_join!(server, import)?;
     Ok(())
 }
 

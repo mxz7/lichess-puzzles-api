@@ -16,7 +16,7 @@ pub async fn puzzles(pool: &SqlitePool, only_if_empty: bool) -> Result<()> {
         if stores::puzzles::has_puzzles(&mut *transaction).await? {
             return Ok(());
         }
-        println!("no puzzles found in database");
+        tracing::info!("no puzzles found in database");
     }
 
     let path = std::env::var_os("PUZZLE_DB_PATH")
@@ -31,7 +31,7 @@ pub async fn puzzles(pool: &SqlitePool, only_if_empty: bool) -> Result<()> {
         .with_context(|| format!("could not open puzzle CSV {}", path.display()))?;
     let mut lines = BufReader::new(file).lines();
 
-    println!("Clearing existing puzzles...");
+    tracing::info!("Clearing existing puzzles...");
     stores::puzzles::clear(&mut *transaction).await?;
 
     let mut line_number = 1;
@@ -55,14 +55,14 @@ pub async fn puzzles(pool: &SqlitePool, only_if_empty: bool) -> Result<()> {
             batch.clear();
 
             if imported % 10_000 == 0 {
-                println!("Imported {imported} puzzles...");
+                tracing::info!(imported, "Imported {imported} puzzles...");
             }
         }
 
         if let Some(limit) = row_limit
             && imported + batch.len() == limit
         {
-            println!("Reached IMPORT_MAX_ROWS={limit}. Stopping early.");
+            tracing::info!(limit, "Reached IMPORT_MAX_ROWS={limit}. Stopping early.");
             break;
         }
     }
@@ -72,7 +72,11 @@ pub async fn puzzles(pool: &SqlitePool, only_if_empty: bool) -> Result<()> {
         imported += batch.len();
     }
     transaction.commit().await?;
-    println!("Import complete. Imported {imported} puzzles, skipped {skipped} rows.");
+    tracing::info!(
+        imported,
+        skipped,
+        "Import complete. Imported {imported} puzzles, skipped {skipped} rows."
+    );
     Ok(())
 }
 

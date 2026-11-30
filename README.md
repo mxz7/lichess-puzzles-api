@@ -49,7 +49,3 @@ cargo run --locked -- import-puzzles
 The default input is `lichess_db_puzzle.csv` in the working directory. Set `PUZZLE_DB_PATH` to use another file and `IMPORT_MAX_ROWS` to limit the import to a positive number of puzzles. The import resets the integer IDs and commits the replacement in one SQLite transaction.
 
 The Docker image runs the executable directly. Set `DATABASE_URL` to a path on a writable volume and mount the CSV if the database needs an initial import.
-
-## Request logs
-
-Requests produce Pino-compatible JSON lines on stdout by default. Set `LOKI_HOST`, `LOKI_USERNAME`, and `LOKI_PASSWORD` to send those logs to Loki with the existing `service_name=lichess-puzzles-api` label and `X-Scope-OrgID: max` tenant header.
