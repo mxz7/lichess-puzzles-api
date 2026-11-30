@@ -34,9 +34,9 @@ async fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [] => serve().await,
-        [command] if command == "migrate" => db::open().await.map(drop),
+        [command] if command == "migrate" => db::database::open().await.map(drop),
         [command] if command == "import-puzzles" => {
-            let pool = db::open().await?;
+            let pool = db::database::open().await?;
             import::puzzles(&pool, false)
                 .await
                 .context("Puzzle import failed")
@@ -46,12 +46,12 @@ async fn run() -> Result<()> {
 }
 
 async fn serve() -> Result<()> {
-    let pool = db::open().await?;
+    let pool = db::database::open().await?;
     let listener = TcpListener::bind("0.0.0.0:3000").await?;
     tracing::info!("Server is running on http://localhost:3000");
 
-    let app =
-        api::router(app::AppState::new(pool.clone())).layer(middleware::from_fn(api::log_request));
+    let app = api::router::router(app::AppState::new(pool.clone()))
+        .layer(middleware::from_fn(api::request_log::log_request));
     let server = async {
         axum::serve(listener, app)
             .with_graceful_shutdown(shutdown_signal())

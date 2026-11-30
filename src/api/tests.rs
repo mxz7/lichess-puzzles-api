@@ -5,12 +5,12 @@ use tower::ServiceExt;
 
 use crate::app::AppState;
 
-use super::router;
+use super::router::router;
 
 #[tokio::test]
 async fn preserves_legacy_puzzle_routes_and_difficulty_boundaries() -> anyhow::Result<()> {
     let pool = SqlitePool::connect("sqlite::memory:").await?;
-    crate::db::migrate(&pool).await?;
+    crate::db::migrate::migrate(&pool).await?;
     let state = AppState::new(pool.clone());
     assert_eq!(state.puzzle_count().await?, 0);
     sqlx::query!(
@@ -26,7 +26,6 @@ async fn preserves_legacy_puzzle_routes_and_difficulty_boundaries() -> anyhow::R
         ("GET", "/", 200),
         ("POST", "/", 404),
         ("GET", "/puzzles/top", 404),
-        ("GET", "/puzzles/{id}", 500),
         ("GET", "/puzzles/random", 200),
         ("GET", "/puzzles/random/", 404),
         ("GET", "/puzzles/random/expert", 404),

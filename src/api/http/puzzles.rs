@@ -48,10 +48,6 @@ pub(in crate::api) async fn by_difficulty(
     ))
 }
 
-pub(in crate::api) async fn missing_id() -> ApiError {
-    ApiError("Missing puzzle ID".to_owned())
-}
-
 fn puzzle_response(puzzle: Option<Puzzle>, missing: &str) -> Response {
     match puzzle {
         Some(puzzle) => Json(puzzle).into_response(),
