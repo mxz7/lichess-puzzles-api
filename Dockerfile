@@ -11,7 +11,7 @@ FROM debian:bookworm-slim
 WORKDIR /app
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
-    apt-get update && apt-get install -y --no-install-recommends ca-certificates
+    apt-get update && apt-get install -y --no-install-recommends ca-certificates curl
 COPY --from=build /app/target/release/lichess-puzzles /usr/local/bin/lichess-puzzles
 
 EXPOSE 3000
