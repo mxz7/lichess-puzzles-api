@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO \"puzzle\" (\"puzzle_id\", \"fen\", \"moves\", \"rating\", \"themes\")\n           VALUES ('gap', 'fen', 'moves', 2499, 'themes'),\n                  ('top', 'fen', 'moves', 2500, 'themes')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "ef47b7fdddc796091f53a293eaa5c2581be22477422d78a73dca762fef8005bd"
+}

@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "DELETE FROM \"Puzzle\"",
+  "query": "DELETE FROM \"puzzle\"",
   "describe": {
     "columns": [],
     "parameters": {
@@ -8,5 +8,5 @@
     },
     "nullable": []
   },
-  "hash": "577fcfb57a1ef51772b5862b82fef59baa22aacaf921cb8785a6a1bd2b97cf9c"
+  "hash": "546160a8166276d7822041007a67afa186cf32420f075160116d7398ed46d53b"
 }

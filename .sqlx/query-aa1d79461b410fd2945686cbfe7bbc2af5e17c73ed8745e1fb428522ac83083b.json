@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT EXISTS (SELECT 1 FROM \"Puzzle\") AS \"exists!: bool\"",
+  "query": "SELECT EXISTS (SELECT 1 FROM \"puzzle\") AS \"exists!: bool\"",
   "describe": {
     "columns": [
       {
@@ -17,5 +17,5 @@
       false
     ]
   },
-  "hash": "5de170d5a1095d2f4e58f9b276779d1da4cb72e3f28dad168ff9abb2440bf1bf"
+  "hash": "aa1d79461b410fd2945686cbfe7bbc2af5e17c73ed8745e1fb428522ac83083b"
 }

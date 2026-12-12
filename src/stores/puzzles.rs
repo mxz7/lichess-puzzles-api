@@ -21,7 +21,7 @@ pub(crate) struct NewPuzzle {
 }
 
 pub(crate) async fn count<'e>(executor: impl SqliteExecutor<'e>) -> sqlx::Result<i64> {
-    sqlx::query_scalar!(r#"SELECT COUNT(*) AS "count!: i64" FROM "Puzzle""#)
+    sqlx::query_scalar!(r#"SELECT COUNT(*) AS "count!: i64" FROM "puzzle""#)
         .fetch_one(executor)
         .await
 }
@@ -32,8 +32,8 @@ pub(crate) async fn find_by_id<'e>(
 ) -> sqlx::Result<Option<Puzzle>> {
     sqlx::query_as!(
         Puzzle,
-        r#"SELECT "id", "puzzleId" AS puzzle_id, "fen", "moves", "rating", "themes"
-           FROM "Puzzle" WHERE "id" = ?"#,
+        r#"SELECT "id", "puzzle_id", "fen", "moves", "rating", "themes"
+           FROM "puzzle" WHERE "id" = ?"#,
         id,
     )
     .fetch_optional(executor)
@@ -49,8 +49,8 @@ pub(crate) async fn random_in_range<'e>(
         Some(max) => {
             sqlx::query_as!(
                 Puzzle,
-                r#"SELECT "id", "puzzleId" AS puzzle_id, "fen", "moves", "rating", "themes"
-               FROM "Puzzle" WHERE "rating" >= ? AND "rating" < ? ORDER BY RANDOM() LIMIT 1"#,
+                r#"SELECT "id", "puzzle_id", "fen", "moves", "rating", "themes"
+               FROM "puzzle" WHERE "rating" >= ? AND "rating" < ? ORDER BY RANDOM() LIMIT 1"#,
                 min,
                 max,
             )
@@ -60,8 +60,8 @@ pub(crate) async fn random_in_range<'e>(
         None => {
             sqlx::query_as!(
                 Puzzle,
-                r#"SELECT "id", "puzzleId" AS puzzle_id, "fen", "moves", "rating", "themes"
-               FROM "Puzzle" WHERE "rating" >= ? ORDER BY RANDOM() LIMIT 1"#,
+                r#"SELECT "id", "puzzle_id", "fen", "moves", "rating", "themes"
+               FROM "puzzle" WHERE "rating" >= ? ORDER BY RANDOM() LIMIT 1"#,
                 min,
             )
             .fetch_optional(executor)
@@ -71,15 +71,15 @@ pub(crate) async fn random_in_range<'e>(
 }
 
 pub(crate) async fn has_puzzles<'e>(executor: impl SqliteExecutor<'e>) -> sqlx::Result<bool> {
-    sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM "Puzzle") AS "exists!: bool""#)
+    sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM "puzzle") AS "exists!: bool""#)
         .fetch_one(executor)
         .await
 }
 
 pub(crate) async fn clear<'e>(executor: impl SqliteExecutor<'e>) -> sqlx::Result<()> {
     sqlx::raw_sql(
-        r#"DELETE FROM "Puzzle";
-           DELETE FROM sqlite_sequence WHERE name = 'Puzzle';"#,
+        r#"DELETE FROM "puzzle";
+           DELETE FROM sqlite_sequence WHERE name = 'puzzle';"#,
     )
     .execute(executor)
     .await?;
@@ -91,7 +91,7 @@ pub(crate) async fn insert_batch<'e>(
     batch: &[NewPuzzle],
 ) -> sqlx::Result<()> {
     let mut query = QueryBuilder::<Sqlite>::new(
-        r#"INSERT INTO "Puzzle" ("puzzleId", "fen", "moves", "rating", "themes") "#,
+        r#"INSERT INTO "puzzle" ("puzzle_id", "fen", "moves", "rating", "themes") "#,
     );
     query.push_values(batch, |mut row, puzzle| {
         row.push_bind(&puzzle.puzzle_id)

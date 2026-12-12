@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT \"id\", \"puzzleId\" AS puzzle_id, \"fen\", \"moves\", \"rating\", \"themes\"\n           FROM \"Puzzle\" WHERE \"id\" = ?",
+  "query": "SELECT \"id\", \"puzzle_id\", \"fen\", \"moves\", \"rating\", \"themes\"\n           FROM \"puzzle\" WHERE \"id\" = ?",
   "describe": {
     "columns": [
       {
@@ -9,7 +9,7 @@
         "type_info": "Integer",
         "origin": {
           "Table": {
-            "table": "Puzzle",
+            "table": "puzzle",
             "name": "id"
           }
         }
@@ -20,8 +20,8 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "Puzzle",
-            "name": "puzzleId"
+            "table": "puzzle",
+            "name": "puzzle_id"
           }
         }
       },
@@ -31,7 +31,7 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "Puzzle",
+            "table": "puzzle",
             "name": "fen"
           }
         }
@@ -42,7 +42,7 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "Puzzle",
+            "table": "puzzle",
             "name": "moves"
           }
         }
@@ -53,7 +53,7 @@
         "type_info": "Integer",
         "origin": {
           "Table": {
-            "table": "Puzzle",
+            "table": "puzzle",
             "name": "rating"
           }
         }
@@ -64,7 +64,7 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "Puzzle",
+            "table": "puzzle",
             "name": "themes"
           }
         }
@@ -82,5 +82,5 @@
       false
     ]
   },
-  "hash": "fd55392ba2fb046d99595401047d618c7b78d45d42b290df8bf147e74439ae6b"
+  "hash": "bdcd2155e0ef0cc997ca75e6ce0e84b6127bc5873d1914212887967a18595689"
 }

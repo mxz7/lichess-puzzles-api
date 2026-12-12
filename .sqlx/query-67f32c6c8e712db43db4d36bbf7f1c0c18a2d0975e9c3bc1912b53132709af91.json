@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT COUNT(*) AS \"count!: i64\" FROM \"Puzzle\"",
+  "query": "SELECT COUNT(*) AS \"count!: i64\" FROM \"puzzle\"",
   "describe": {
     "columns": [
       {
@@ -17,5 +17,5 @@
       false
     ]
   },
-  "hash": "0816e771431dfd99f9e1e6811c575aeee0f043ff78342a4a054eca0fd95068ce"
+  "hash": "67f32c6c8e712db43db4d36bbf7f1c0c18a2d0975e9c3bc1912b53132709af91"
 }
